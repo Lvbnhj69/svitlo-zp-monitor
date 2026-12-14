@@ -1,5 +1,5 @@
 
-name: Test ZOE connection
+name: Test CSV connection
 
 on:
   workflow_dispatch:
@@ -13,13 +13,13 @@ jobs:
     timeout-minutes: 3
 
     steps:
-      - name: Test official website
+      - name: Test CSV source
         run: |
           curl -L --fail --connect-timeout 30 \
             --max-time 90 \
-            -o zoe-outage.html \
+            -o schedule.csv \
             -w "\nHTTP: %{http_code}\nTime: %{time_total} sec\n" \
-            "https://www.zoe.com.ua/outage/"
+            "https://svitlo-proxy.uaprof.workers.dev/?sheetId=1EbK2ssChtIBRxu1FXXOEFcUJEP0mpXYBRT7LiScBOFk&gid=0"
 
           echo "Downloaded file size:"
-          wc -c zoe-outage.html
+          wc -c schedule.csv
