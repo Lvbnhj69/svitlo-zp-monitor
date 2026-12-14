@@ -1,0 +1,25 @@
+
+name: Test ZOE connection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Test official website
+        run: |
+          curl -L --fail --connect-timeout 30 \
+            --max-time 90 \
+            -o zoe-outage.html \
+            -w "\nHTTP: %{http_code}\nTime: %{time_total} sec\n" \
+            "https://www.zoe.com.ua/outage/"
+
+          echo "Downloaded file size:"
+          wc -c zoe-outage.html
